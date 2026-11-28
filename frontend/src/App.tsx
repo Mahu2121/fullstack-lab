@@ -10,6 +10,7 @@ import type {Seccion, SeccionAdmin} from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import AdminPanel from "./components/admin/AdminPanel";
 import {BlurFade} from "@/components/ui/blur-fade";
+import { registrarVisita } from "./services/VisitaService";
 
 const esSeccionAdmin = (s: Seccion): s is SeccionAdmin => s.startsWith("admin-");
 
@@ -41,6 +42,10 @@ function App() {
             .then((datos) => setProductos(datos.filter((p) => p.activo)))
             .catch(console.error);
     }, [logged]);
+
+    useEffect(() => {
+        registrarVisita().catch(console.error);
+    }, []);
 
     function handleLogout() {
         logout();
