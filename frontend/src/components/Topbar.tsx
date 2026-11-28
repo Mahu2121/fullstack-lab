@@ -1,4 +1,4 @@
-import { Bell, Search } from "lucide-react";
+import {  Search } from "lucide-react";
 
 interface TopbarProps {
     busqueda: string;

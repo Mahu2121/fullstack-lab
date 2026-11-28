@@ -9,8 +9,8 @@ import Inicio from "./components/Inicio";
 import type {Seccion, SeccionAdmin} from "./components/Sidebar";
 import Topbar from "./components/Topbar";
 import AdminPanel from "./components/admin/AdminPanel";
-import {BlurFade} from "@/components/ui/blur-fade";
 import { registrarVisita } from "./services/VisitaService";
+import {BlurFade} from "./components/ui/blur-fade.tsx";
 
 const esSeccionAdmin = (s: Seccion): s is SeccionAdmin => s.startsWith("admin-");
 

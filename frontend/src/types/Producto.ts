@@ -4,5 +4,6 @@ export interface Producto {
     precio: number;
     categoria: string;
     imagenUrl: string;
+    descripcion?:string;
     activo: boolean;
 }

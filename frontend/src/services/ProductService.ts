@@ -23,7 +23,6 @@ export async function getProductos(): Promise<Producto[]> {
 export async function crearProducto(
     producto: Omit<Producto, "id">
 ): Promise<Producto> {
-    const token = getToken();
 
     const res = await fetch(API_URL, {
         method: "POST",

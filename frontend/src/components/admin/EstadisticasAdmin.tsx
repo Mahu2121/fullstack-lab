@@ -3,10 +3,11 @@ import { getUsuarios } from "../../services/UsuarioService";
 import { getProductos } from "../../services/ProductService";
 import { getVisitas } from "../../services/VisitaService";
 import { Tarjeta } from "./UsuariosAdmin";
+import type {Visita} from "../../types/Visita.ts";
 
 function EstadisticasAdmin() {
     const [datos, setDatos] = useState({ usuarios: 0, productos: 0, categorias: 0 });
-    const [visitas, setVisitas] = useState([]);
+    const [visitas, setVisitas] = useState<Visita[]>([]);
 
     useEffect(() => {
         Promise.all([getUsuarios(), getProductos(), getVisitas()])
@@ -23,7 +24,7 @@ function EstadisticasAdmin() {
 
     // Visitas agrupadas por país
     const porPais = Object.entries(
-        visitas.reduce((acc, v) => {
+        visitas.reduce<Record<string, number>>((acc, v) => {
             acc[v.pais] = (acc[v.pais] || 0) + 1;
             return acc;
         }, {})
