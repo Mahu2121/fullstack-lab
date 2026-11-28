@@ -1,6 +1,6 @@
 import { getToken } from "./AuthService";
 import type { Visita } from "../types/Visita";
-const API_URL = "http://localhost:8080/api/visitas";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/visitas`;
 
 
 function authHeaders(): HeadersInit {

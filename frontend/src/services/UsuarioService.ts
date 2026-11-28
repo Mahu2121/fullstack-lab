@@ -1,7 +1,7 @@
 import type { Usuario, UsuarioForm } from "../types/Usuario";
 import { getToken } from "./AuthService";
 
-const API_URL = "http://localhost:8080/api/usuarios";
+const API_URL = `${import.meta.env.VITE_API_URL}/api/usuarios`;
 
 function authHeaders(): HeadersInit {
     const token = getToken();
